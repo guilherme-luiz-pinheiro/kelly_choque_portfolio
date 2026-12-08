@@ -4,51 +4,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfólio de Kelly Choque — estudante de Design com foco em Design de Produto.">
-  <meta name="theme-color" content="#f4f1eb">
+  <meta name="theme-color"   content="#0a1033">
   <title>Kelly Choque — Portfólio de Design</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="dark-mode">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
   <header class="header">
-    <a class="brand" href="#inicio" aria-label="Kelly Choque, início">KC<span>.</span></a>
-    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    <a class="brand" href="#inicio" data-i18n-attr="aria-label:brandLabel" aria-label="Kelly Choque, início">KC<span>.</span></a>
+    <button class="menu-toggle" data-i18n-attr="aria-label:menuOpen" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav">
-      <a href="#sobre" data-i18n="navAbout">Sobre</a><a href="#habilidades" data-i18n="navSkills">Habilidades</a><a href="#projetos" data-i18n="navProjects">Projetos</a><a href="https://www.figma.com/deck/yYPMSNnDYtGrFyOOlDrRL7/Kelly-Choque_Portfolio?node-id=7-27" target="_blank" rel="noopener" data-i18n="navPortfolio">Portfólio Figma ↗</a><a class="nav-contact" href="#contato" data-i18n="navContact">Contato <span>↗</span></a>
-      <div class="site-tools"><button type="button" id="themeToggle" aria-label="Alternar modo escuro" title="Modo escuro">◐</button><button type="button" id="accentToggle" aria-label="Alterar cor de destaque" title="Alterar cor">●</button><button type="button" id="languageToggle" aria-label="Mudar idioma">EN</button></div>
+      <a href="#sobre" data-i18n="navAbout">Sobre</a><a href="#habilidades" data-i18n="navSkills">Habilidades</a><a href="#projetos" data-i18n="navProjects">Projetos</a><a href="https://www.figma.com/deck/yYPMSNnDYtGrFyOOlDrRL7/Kelly-Choque_Portfolio?node-id=7-27" target="_blank" rel="noopener" data-i18n="navPortfolio">Portfólio Figma ↗</a><a class="nav-contact" href="#contato"><span data-i18n="navContact">Contato</span> <span>↗</span></a>
+      <div class="site-tools"><button type="button" id="themeToggle" data-i18n-attr="aria-label:themeLabel;title:themeTitle" aria-label="Alternar tema claro/escuro" title="Tema claro/escuro">☀</button><button type="button" id="accentToggle" data-i18n-attr="aria-label:accentLabel;title:accentTitle" aria-label="Alterar cor de destaque" title="Alterar cor">●</button><button type="button" id="languageToggle" data-i18n-attr="aria-label:langLabel" aria-label="Mudar idioma">EN</button></div>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="inicio">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> PORTFÓLIO • DESIGN</p>
-        <h1>Ideias que<br>ganham <em>forma.</em></h1>
-        <p class="hero-description">Kelly Choque — estudante de Design com foco em Design de Produto. Exploro a relação entre objetos, pessoas e espaços.</p>
-        <div class="hero-actions"><a class="button button-dark" href="#projetos">Ver projetos <span>↘</span></a><a class="text-link" href="#sobre">Conheça meu trabalho <span>↓</span></a></div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="heroEyebrow">PORTFÓLIO • DESIGN</span></p>
+        <h1 data-i18n="heroTitle">Ideias que<br>ganham <em>forma.</em></h1>
+        <p class="hero-description" data-i18n="heroDescription">Kelly Choque — estudante de Design com foco em Design de Produto. Exploro a relação entre objetos, pessoas e espaços.</p>
+        <div class="hero-actions"><a class="button button-dark" href="#projetos"><span class="btn-text" data-i18n="viewProjects">Ver projetos</span> <span>↘</span></a><a class="text-link" href="#sobre"><span data-i18n="knowWork">Conheça meu trabalho</span> <span>↓</span></a></div>
       </div>
       <div class="hero-visual">
-        <div class="hero-frame"><img src="assets/image-2-1.png" alt="Kelly Choque sentada em um ambiente de trabalho"></div>
-        <div class="hero-stamp"><span>DESIGN</span><strong>KC</strong><span>PORTFÓLIO 2026</span></div>
+        <div class="hero-frame"><img src="assets/image-2-1.png" data-i18n-attr="alt:heroAlt" alt="Kelly Choque sentada em um ambiente de trabalho"></div>
+        <div class="hero-stamp"><span data-i18n="stampTop">DESIGN</span><strong>KC</strong><span data-i18n="stampBottom">PORTFÓLIO 2026</span></div>
         <span class="hero-index">01 / 04</span>
       </div>
-      <div class="hero-bottom"><span>DESIGN DE PRODUTO</span><span>CRIATIVIDADE • PROCESSO • PROPÓSITO</span><span>ROLE PARA EXPLORAR ↓</span></div>
+      <div class="hero-bottom"><span data-i18n="heroB1">DESIGN DE PRODUTO</span><span data-i18n="heroB2">CRIATIVIDADE • PROCESSO • PROPÓSITO</span><span data-i18n="heroB3">ROLE PARA EXPLORAR ↓</span></div>
     </section>
 
     <section class="about section" id="sobre">
-      <div class="section-kicker"><span>01</span> / SOBRE MIM</div>
+      <div class="section-kicker"><span>01</span> / <span data-i18n="aboutKicker">SOBRE MIM</span></div>
       <div class="about-content">
-        <p class="about-lead">Olá! Meu nome é Kelly, sou estudante de Design com foco em <em>Design de Produto</em>.</p>
-        <div class="about-note"><span class="asterisk">✳</span><p>Movida pela curiosidade de entender como os objetos se relacionam com as pessoas e os espaços.</p></div>
+        <p class="about-lead" data-i18n="aboutTitle">Olá! Meu nome é Kelly, sou estudante de Design com foco em <em>Design de Produto</em>.</p>
+        <div class="about-note"><span class="asterisk">✳</span><p data-i18n="aboutNote">Movida pela curiosidade de entender como os objetos se relacionam com as pessoas e os espaços.</p></div>
       </div>
-      <div class="about-foot"><span>OBSERVAR</span><span>IMAGINAR</span><span>DESENVOLVER</span><span>TRANSFORMAR</span></div>
+      <div class="about-foot"><span data-i18n="foot1">OBSERVAR</span><span data-i18n="foot2">IMAGINAR</span><span data-i18n="foot3">DESENVOLVER</span><span data-i18n="foot4">TRANSFORMAR</span></div>
     </section>
 
     <section class="skills section" id="habilidades">
-      <div class="section-kicker"><span>02</span> / HARD SKILLS</div>
-      <div class="section-heading"><h2>Ferramentas para<br><em>tirar ideias do papel.</em></h2><p>Recursos que fazem parte do meu processo criativo e de desenvolvimento.</p></div>
+      <div class="section-kicker"><span>02</span> / <span>HARD SKILLS</span></div>
+      <div class="section-heading"><h2 data-i18n="skillsTitle">Ferramentas para<br><em>tirar ideias do papel.</em></h2><p data-i18n="skillsText">Recursos que fazem parte do meu processo criativo e de desenvolvimento.</p></div>
       <div class="skill-grid">
         <div class="skill"><img src="assets/image-3-1.png" alt=""><span>Illustrator</span></div>
         <div class="skill"><img src="assets/image-3-2.png" alt=""><span>InDesign</span></div>
@@ -62,71 +64,71 @@
     </section>
 
     <section class="projects section" id="projetos">
-      <div class="section-kicker"><span>03</span> / PROJETOS SELECIONADOS</div>
-      <div class="section-heading projects-heading"><h2>Um pouco do que<br><em>eu faço.</em></h2><p>Projetos acadêmicos e experimentações em diferentes áreas do Design.</p></div>
-      <div class="filters" role="group" aria-label="Filtrar projetos">
-        <button class="filter active" data-filter="todos">Todos <span>04</span></button>
-        <button class="filter" data-filter="produto">Produto</button>
-        <button class="filter" data-filter="embalagem">Embalagem</button>
-        <button class="filter" data-filter="grafico">Design gráfico</button>
+      <div class="section-kicker"><span>03</span> / <span data-i18n="projKicker">PROJETOS SELECIONADOS</span></div>
+      <div class="section-heading projects-heading"><h2 data-i18n="projectsTitle">Um pouco do que<br><em>eu faço.</em></h2><p data-i18n="projectsText">Projetos acadêmicos e experimentações em diferentes áreas do Design.</p></div>
+      <div class="filters" role="group" data-i18n-attr="aria-label:filtersLabel" aria-label="Filtrar projetos">
+        <button class="filter active" data-filter="todos"><span data-i18n="filterAll">Todos</span> <span>04</span></button>
+        <button class="filter" data-filter="produto" data-i18n="filterProduct">Produto</button>
+        <button class="filter" data-filter="embalagem" data-i18n="filterPackaging">Embalagem</button>
+        <button class="filter" data-filter="grafico" data-i18n="filterGraphic">Design gráfico</button>
       </div>
       <div class="project-grid">
         <article class="project-card featured" data-category="produto">
-          <button class="project-image" data-title="Design de mobiliário" data-description="Projeto de mobiliário selecionado como finalista." aria-label="Ampliar imagens do projeto Design de mobiliário">
-            <img src="assets/image-4-3.png" alt="Estudo de mobiliário com formas circulares coloridas">
+          <button class="project-image" data-gallery="mobiliario" data-i18n-attr="aria-label:zoom1">
+            <img src="assets/image-4-3.png" data-i18n-attr="alt:alt1" alt="Estudo de mobiliário com formas circulares coloridas">
             <span class="image-count">01 — 04</span><span class="zoom">↗</span>
           </button>
-          <div class="project-meta"><span>DESIGN DE PRODUTO</span><span>01 / 04</span></div>
-          <h3>Design de mobiliário <span class="finalist">FINALISTA</span></h3>
-          <p>Estudo de mobiliário e exploração de formas, cores e materiais.</p>
+          <div class="project-meta"><span data-i18n="catProduct">DESIGN DE PRODUTO</span><span>01 / 04</span></div>
+          <h3><span data-i18n="title1">Design de mobiliário</span> <span class="finalist" data-i18n="finalist">FINALISTA</span></h3>
+          <p data-i18n="desc1">Estudo de mobiliário e exploração de formas, cores e materiais.</p>
         </article>
         <article class="project-card" data-category="produto">
-          <button class="project-image" data-title="Design de produto / Modelagem 3D" data-description="Desenvolvimento de produto e exploração de modelagem tridimensional." aria-label="Ampliar imagens do projeto de modelagem 3D">
-            <img src="assets/image-5-1.png" alt="Renderização de embalagem de fruta em formato de maçã">
+          <button class="project-image" data-gallery="modelagem" data-i18n-attr="aria-label:zoom2">
+            <img src="assets/image-5-1.png" data-i18n-attr="alt:alt2" alt="Renderização de embalagem de fruta em formato de maçã">
             <span class="image-count">02 — 04</span><span class="zoom">↗</span>
           </button>
-          <div class="project-meta"><span>DESIGN DE PRODUTO</span><span>02 / 04</span></div>
-          <h3>Modelagem 3D</h3><p>Desenvolvimento de produto, volume e apresentação tridimensional.</p>
+          <div class="project-meta"><span data-i18n="catProduct">DESIGN DE PRODUTO</span><span>02 / 04</span></div>
+          <h3 data-i18n="title2">Modelagem 3D</h3><p data-i18n="desc2">Desenvolvimento de produto, volume e apresentação tridimensional.</p>
         </article>
         <article class="project-card" data-category="embalagem">
-          <button class="project-image" data-title="Design de embalagem" data-description="Estudos de identidade visual, estrutura e apresentação de embalagens." aria-label="Ampliar imagens do projeto de embalagem">
-            <img src="assets/image-7-3.png" alt="Embalagem de chá com identidade visual amarela e preta">
+          <button class="project-image" data-gallery="embalagem" data-i18n-attr="aria-label:zoom3">
+            <img src="assets/image-7-3.png" data-i18n-attr="alt:alt3" alt="Embalagem de chá com identidade visual amarela e preta">
             <span class="image-count">03 — 04</span><span class="zoom">↗</span>
           </button>
-          <div class="project-meta"><span>DESIGN DE EMBALAGEM</span><span>03 / 04</span></div>
-          <h3>Design de embalagem</h3><p>Identidade visual e construção de experiências por meio da embalagem.</p>
+          <div class="project-meta"><span data-i18n="catPackaging">DESIGN DE EMBALAGEM</span><span>03 / 04</span></div>
+          <h3 data-i18n="title3">Design de embalagem</h3><p data-i18n="desc3">Identidade visual e construção de experiências por meio da embalagem.</p>
         </article>
         <article class="project-card" data-category="grafico">
-          <button class="project-image" data-title="Diagramação" data-description="Composição editorial, organização de conteúdo e hierarquia visual." aria-label="Ampliar imagens do projeto de diagramação">
-            <img src="assets/image-9-1.png" alt="Projeto editorial diagramado com informações e elementos gráficos">
+          <button class="project-image" data-gallery="diagramacao" data-i18n-attr="aria-label:zoom4">
+            <img src="assets/image-9-1.png" data-i18n-attr="alt:alt4" alt="Projeto editorial diagramado com informações e elementos gráficos">
             <span class="image-count">04 — 04</span><span class="zoom">↗</span>
           </button>
-          <div class="project-meta"><span>DESIGN GRÁFICO</span><span>04 / 04</span></div>
-          <h3>Diagramação</h3><p>Composição editorial, hierarquia visual e organização da informação.</p>
+          <div class="project-meta"><span data-i18n="catGraphic">DESIGN GRÁFICO</span><span>04 / 04</span></div>
+          <h3 data-i18n="title4">Diagramação</h3><p data-i18n="desc4">Composição editorial, hierarquia visual e organização da informação.</p>
         </article>
       </div>
-      <p class="projects-note">Selecione uma imagem para explorar os detalhes visuais de cada projeto.</p>
+      <p class="projects-note" data-i18n="projectsNote">Selecione uma imagem para explorar os detalhes visuais de cada projeto.</p>
     </section>
 
     <section class="contact section" id="contato">
-      <div class="section-kicker"><span>04</span> / CONTATO</div>
+      <div class="section-kicker"><span>04</span> / <span data-i18n="contactKicker">CONTATO</span></div>
       <div class="contact-layout">
-        <div><p class="eyebrow">VAMOS CONVERSAR?</p><h2>Vamos criar<br>algo <em>juntos.</em></h2><p class="contact-intro">Entre em contato para trocar ideias, conversar sobre projetos ou oportunidades.</p></div>
+        <div><p class="eyebrow" data-i18n="contactEyebrow">VAMOS CONVERSAR?</p><h2 data-i18n="contactTitle">Vamos criar<br>algo <em>juntos.</em></h2><p class="contact-intro" data-i18n="contactText">Entre em contato para trocar ideias, conversar sobre projetos ou oportunidades.</p></div>
         <div class="contact-links">
-          <a href="mailto:kelly_choque@outlook.com"><span class="contact-label">E-MAIL</span><strong>kelly_choque@outlook.com</strong><span class="arrow">↗</span></a>
+          <a href="mailto:kelly_choque@outlook.com"><span class="contact-label" data-i18n="labelEmail">E-MAIL</span><strong>kelly_choque@outlook.com</strong><span class="arrow">↗</span></a>
           <a href="https://wa.me/5511992700636?text=Ol%C3%A1%2C%20Kelly!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener"><span class="contact-label">WHATSAPP</span><strong>(11) 99270-0636</strong><span class="arrow">↗</span></a>
           <a href="https://instagram.com/kellychoque" target="_blank" rel="noopener"><span class="contact-label">INSTAGRAM</span><strong>@kellychoque</strong><span class="arrow">↗</span></a>
         </div>
       </div>
-      <footer><a class="brand footer-brand" href="#inicio">KC<span>.</span></a><span>DESIGN COM INTENÇÃO.</span><span>© 2026 KELLY CHOQUE</span></footer>
+      <footer><a class="brand footer-brand" href="#inicio">KC<span>.</span></a><span data-i18n="footerTag">DESIGN COM INTENÇÃO.</span><span>© 2026 KELLY CHOQUE</span></footer>
     </section>
   </main>
 
-  <div class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Galeria do projeto">
-    <button class="lightbox-close" aria-label="Fechar">×</button>
-    <button class="lightbox-prev" aria-label="Imagem anterior">←</button>
+  <div class="lightbox" aria-hidden="true" role="dialog" aria-modal="true" data-i18n-attr="aria-label:lightboxLabel" aria-label="Galeria do projeto">
+    <button class="lightbox-close" data-i18n-attr="aria-label:close" aria-label="Fechar">×</button>
+    <button class="lightbox-prev" data-i18n-attr="aria-label:prev" aria-label="Imagem anterior">←</button>
     <div class="lightbox-content"><img src="" alt=""><div class="lightbox-caption"><span></span><p></p></div></div>
-    <button class="lightbox-next" aria-label="Próxima imagem">→</button>
+    <button class="lightbox-next" data-i18n-attr="aria-label:next" aria-label="Próxima imagem">→</button>
     <div class="lightbox-counter"></div>
   </div>
   <script src="script.js"></script>
