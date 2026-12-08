@@ -117,7 +117,7 @@ const translations={
     desc1:'Furniture study and exploration of shapes, colors and materials.',desc2:'Product development, volume and three-dimensional presentation.',desc3:'Visual identity and experience building through packaging.',desc4:'Editorial composition, visual hierarchy and information organization.',
     projectsNote:'Select an image to explore the visual details of each project.',
     contactKicker:'CONTACT',contactEyebrow:'LET’S TALK?',contactTitle:'Let’s create<br>something <em>together.</em>',contactText:'Get in touch to exchange ideas, discuss projects or opportunities.',labelEmail:'E-MAIL',footerTag:'DESIGN WITH INTENT.',
-    lightboxLabel:'Project gallery',close:'Close',prev:'Previous image',next:'Next image'}
+    lightboxLabel:'Project gallery',toolLink:'Search on Google',close:'Close',prev:'Previous image',next:'Next image'}
 };
 function translate(key){return translations[currentLanguage][key]??translations.pt[key]??key;}
 // Guarda o texto original (PT) de cada elemento na primeira execução.
@@ -135,7 +135,7 @@ function applyLanguage(){
     const [attr,key]=pair.split(':');el.setAttribute(attr,translate(key));
   }));
   document.querySelector('#languageToggle').textContent=en?'PT':'EN';
-  renderGallery();
+  renderGallery();refreshTool();
 }
 document.querySelector('#languageToggle').addEventListener('click',()=>{
   currentLanguage=currentLanguage==='pt'?'en':'pt';
@@ -143,6 +143,36 @@ document.querySelector('#languageToggle').addEventListener('click',()=>{
   applyLanguage();
 });
 if(currentLanguage==='en')applyLanguage();
+
+// Ferramentas: modal com resumo e link de busca no Google.
+const tools={
+  illustrator:{name:'Adobe Illustrator',pt:'Software de ilustração vetorial usado para criar logotipos, ícones e ilustrações escaláveis sem perda de qualidade.',en:'Vector illustration software used to create logos, icons and scalable artwork without quality loss.'},
+  indesign:{name:'Adobe InDesign',pt:'Ferramenta de diagramação para criar publicações editoriais como revistas, livros, portfólios e apresentações.',en:'Layout tool for editorial publications such as magazines, books, portfolios and presentations.'},
+  photoshop:{name:'Adobe Photoshop',pt:'Editor de imagens para tratamento de fotos, composições visuais e preparação de mockups.',en:'Image editor for photo retouching, visual compositions and mockup preparation.'},
+  autocad:{name:'AutoCAD',pt:'Software de desenho técnico 2D e 3D, usado para criar plantas, vistas e detalhamentos precisos de produtos e espaços.',en:'2D and 3D technical drawing software used for precise plans, views and detailing of products and spaces.'},
+  solidworks:{name:'SolidWorks',pt:'Programa de modelagem 3D paramétrica para desenvolver produtos, montagens, simulações e desenhos técnicos.',en:'Parametric 3D modeling program to develop products, assemblies, simulations and technical drawings.'},
+  canva:{name:'Canva',pt:'Plataforma online de design para criar rapidamente apresentações, peças gráficas e conteúdo para redes sociais.',en:'Online design platform to quickly create presentations, graphic pieces and social media content.'},
+  coreldraw:{name:'CorelDRAW',pt:'Suíte de design gráfico vetorial para ilustração, identidade visual e layouts para impressão.',en:'Vector graphic design suite for illustration, visual identity and print layouts.'},
+  sketchup:{name:'SketchUp',pt:'Software de modelagem 3D intuitivo, ideal para estudos de volume, mobiliário e ambientes.',en:'Intuitive 3D modeling software, ideal for volume studies, furniture and environments.'}
+};
+const toolBox=document.querySelector('.tool-lightbox');
+let toolFocus=null;
+function closeTool(){toolBox.classList.remove('open');toolBox.setAttribute('aria-hidden','true');document.body.style.overflow='';toolFocus?.focus();}
+document.querySelectorAll('.skill[data-tool]').forEach(btn=>btn.addEventListener('click',()=>{
+  const tool=tools[btn.dataset.tool];
+  toolFocus=btn;
+  toolBox.querySelector('img').src=btn.querySelector('img').src;
+  toolBox.querySelector('#toolName').textContent=tool.name;
+  toolBox.querySelector('.tool-summary').textContent=currentLanguage==='en'?tool.en:tool.pt;
+  toolBox.querySelector('.tool-link').href='https://www.google.com/search?q='+encodeURIComponent(tool.name);
+  btn.dataset.open='1';toolBox.dataset.tool=btn.dataset.tool;
+  toolBox.classList.add('open');toolBox.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  toolBox.querySelector('.lightbox-close').focus();
+}));
+toolBox.querySelector('.lightbox-close').addEventListener('click',closeTool);
+toolBox.addEventListener('click',e=>{if(e.target===toolBox)closeTool();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toolBox.classList.contains('open'))closeTool();});
+function refreshTool(){if(toolBox.classList.contains('open')){const t=tools[toolBox.dataset.tool];toolBox.querySelector('.tool-summary').textContent=currentLanguage==='en'?t.en:t.pt;}}
 
 // Efeitos modernos
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
