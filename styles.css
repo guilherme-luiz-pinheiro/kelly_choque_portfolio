@@ -66,5 +66,20 @@ body.dark-mode .skill:hover{box-shadow:0 12px 28px #00000066;border-color:var(--
 @keyframes fadeImg{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 .header,.hero,.section,.hero-copy{position:relative}.header{position:fixed}
 .hero-copy,.section>*{z-index:2}
+/* Ferramentas */
+.contact-links a{transition:color .25s,padding-left .3s}.contact-links a strong,.contact-links a .contact-label,.contact-links a .arrow{transition:color .25s,transform .3s}
+.contact-links a:hover,.contact-links a:focus-visible{padding-left:10px}
+.contact-links a:hover strong,.contact-links a:hover .contact-label,.contact-links a:focus-visible strong,.contact-links a:focus-visible .contact-label{color:var(--accent)}
+.contact-links a:hover .arrow,.contact-links a:focus-visible .arrow{transform:translate(4px,-4px)}
+button.skill{font:inherit;color:inherit;cursor:pointer;width:100%}
+.skill:focus-visible,.project-image:focus-visible,.filter:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tool-content{height:auto;max-width:520px;margin:auto;padding:44px 36px;background:#0f1850;border:1px solid #2a3478;border-radius:6px;animation:fadeImg .35s ease}
+.lightbox-content.tool-content img{width:84px;height:84px;max-height:none;object-fit:contain;background:#f7f5f0;padding:12px;border-radius:12px}
+.tool-content .lightbox-caption{margin-top:24px}
+.tool-content .lightbox-caption span{font-size:28px}
+.tool-summary{font-size:14px!important;line-height:1.8;margin:14px 0 28px!important;color:#c9cdea!important}
+.tool-link{display:inline-flex;background:var(--accent);color:#fff}
+.tool-lightbox{overflow:auto}
+
 @media(prefers-reduced-motion:reduce){.hero-stamp,.hero-copy>*,.project-card.pop,.lightbox-content img{animation:none}.cursor-glow,.scroll-progress{display:none}}
 @media(max-width:650px){.header.scrolled{height:60px}}
