@@ -67,6 +67,10 @@ body.dark-mode .skill:hover{box-shadow:0 12px 28px #00000066;border-color:var(--
 .header,.hero,.section,.hero-copy{position:relative}.header{position:fixed}
 .hero-copy,.section>*{z-index:2}
 /* Ferramentas */
+.contact-links a{transition:color .25s,padding-left .3s}.contact-links a strong,.contact-links a .contact-label,.contact-links a .arrow{transition:color .25s,transform .3s}
+.contact-links a:hover,.contact-links a:focus-visible{padding-left:10px}
+.contact-links a:hover strong,.contact-links a:hover .contact-label,.contact-links a:focus-visible strong,.contact-links a:focus-visible .contact-label{color:var(--accent)}
+.contact-links a:hover .arrow,.contact-links a:focus-visible .arrow{transform:translate(4px,-4px)}
 button.skill{font:inherit;color:inherit;cursor:pointer;width:100%}
 .skill:focus-visible,.project-image:focus-visible,.filter:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .tool-content{height:auto;max-width:520px;margin:auto;padding:44px 36px;background:#0f1850;border:1px solid #2a3478;border-radius:6px;animation:fadeImg .35s ease}
